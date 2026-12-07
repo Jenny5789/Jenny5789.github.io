@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최이재 · Portfolio</title>
+<meta name="description" content="AI 개발자 최이재의 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafafa;
+    --ink: #111111;
+    --muted: #6b6b6b;
+    --line: #dcdcdc;
+    --accent: #ff4f1f;
+    --sans: "Inter", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    --shot: #f0f0f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #111111; --ink: #f2f2f2; --muted: #a3a3a3; --line: #333333; --shot: #1b1b1b; }
+  }
+  :root[data-theme="dark"] { --bg: #111111; --ink: #f2f2f2; --muted: #a3a3a3; --line: #333333; --shot: #1b1b1b; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+  /* 상단 바 */
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 0; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .brand { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .hero-logo { position: relative; width: 300px; height: 90px; overflow: hidden; margin: 0 auto; }
+  .hero-logo img { position: absolute; left: -164px; top: -60px; width: 632px; height: auto; max-width: none; mix-blend-mode: multiply; }
+  @media (max-width: 800px) {
+    .hero-logo { width: 220px; height: 66px; }
+    .hero-logo img { left: -120px; top: -44px; width: 463px; }
+  }
+  .topbar nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  .topbar nav a:hover, .topbar a.gh:hover { color: var(--accent); }
+  .topbar .gh { color: var(--ink); }
+  .brand, .topbar .gh { white-space: nowrap; }
+  section { scroll-margin-top: 64px; }
+  .home-toc { display: none; }
+  @media (min-width: 1280px) {
+    .wrap { max-width: 1420px; }
+    .topbar nav { display: none; }
+    .home-layout { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 40px; }
+    .home-content { grid-area: 1 / 2; min-width: 0; }
+    .home-toc {
+      grid-area: 1 / 1; display: grid; gap: 3px; align-self: start;
+      position: sticky; top: 88px; margin-top: 116px;
+    }
+    .home-toc a {
+      padding: 6px 10px; border-left: 2px solid transparent;
+      color: var(--muted); font-size: 13px; line-height: 1.4;
+    }
+    .home-toc a:hover, .home-toc a[aria-current] { color: var(--ink); background: var(--shot); }
+    .home-toc a[aria-current] { border-left-color: var(--accent); font-weight: 600; }
+  }
+  @media (max-width: 800px) {
+    .topbar { flex-wrap: wrap; gap: 8px 16px; }
+    .topbar nav { order: 1; width: 100%; gap: 8px 16px; }
+    section { scroll-margin-top: 120px; }
+  }
+
+  /* 첫 화면 */
+  .hero { min-height: 84vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px 0 80px; }
+  .hero .title { font-weight: 500; font-size: clamp(56px, 10vw, 132px); letter-spacing: -.05em; line-height: 1; }
+  .hero .bar { width: 2px; height: 72px; background: var(--accent); margin: 36px auto 28px; }
+  .hero .name { font-size: clamp(40px, 6vw, 76px); font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+  .hero .role { margin-top: 20px; font-size: 20px; color: var(--muted); }
+
+  /* 섹션 공통 */
+  section { padding: 120px 0; border-top: 1px solid var(--line); }
+  .label { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 48px; letter-spacing: -.01em; }
+  .label::before { content: ""; width: 8px; height: 8px; background: var(--accent); }
+
+  /* 소개 */
+  .about { display: grid; grid-template-columns: 200px 1.4fr 1fr; gap: 56px; align-items: end; }
+  .about img { width: 200px; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; align-self: end; }
+  .about .lead { align-self: end; }
+  .about .lead { font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; line-height: 1.45; letter-spacing: -.02em; word-break: keep-all; }
+  .about dd { word-break: keep-all; }
+  .about .lead p { text-wrap: pretty; }
+  .about .lead .lead-detail { margin-top: 16px; font-size: 17px; font-weight: 400; line-height: 1.7; color: var(--muted); }
+  .about dl { display: grid; grid-template-columns: 110px 1fr; gap: 16px 20px; font-size: 15px; align-self: end; }
+  .about dt { color: var(--muted); }
+  .about dd { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .about-contact > a { display: block; overflow-wrap: anywhere; }
+  .about-contact > a + a { margin-top: 4px; }
+
+  /* 프로젝트 인덱스 */
+  .index-row { display: grid; grid-template-columns: 90px 1fr 180px; gap: 24px; align-items: start; padding: 40px 0; border-bottom: 1px solid var(--line); transition: padding .25s, color .2s; }
+  .index-row:first-of-type { border-top: 1px solid var(--line); }
+  .index-row .num { font-size: 48px; font-weight: 500; letter-spacing: -.03em; color: var(--muted); line-height: 1; transition: color .2s; }
+  .index-row h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; transition: color .2s, transform .25s; }
+  .index-row:hover h2 { color: var(--accent); transform: translateX(12px); }
+  .index-row p { margin-top: 10px; font-size: 16px; line-height: 1.7; color: var(--muted); max-width: 560px; }
+  .index-row .meta { font-size: 13px; color: var(--muted); text-align: right; line-height: 1.8; }
+  .index-row .tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+  .index-row .tags span { border: 1px solid var(--line); padding: 2px 10px; border-radius: 999px; color: var(--muted); }
+  .index-row .thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--shot); border: 1px solid var(--line); border-radius: 4px; }
+  .index-row .thumb.fit { object-fit: contain; }
+
+  /* 기타 역량 */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .skills h3 { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
+  .skills ul { padding: 0; list-style: none; }
+  .skills li { font-size: 15px; color: var(--muted); padding: 8px 0; border-bottom: 1px solid var(--line); transition: color .2s; }
+  .skills li:hover { color: var(--accent); }
+  .cert-more { margin-top: 8px; }
+  .cert-more summary { width: fit-content; padding: 4px 0; cursor: pointer; font-size: 14px; color: var(--ink); }
+  .cert-more summary:hover { color: var(--accent); }
+  .cert-more:not([open]) summary span:last-child, .cert-more[open] summary span:first-child { display: none; }
+  #education .activity-organizer { white-space: nowrap; }
+  #education .school-period { display: block; margin-bottom: 2px; font-size: 13px; }
+  #education .school-entry strong { color: var(--ink); font-weight: 600; }
+  .skills h3 { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 13px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); transition: border-color .2s, color .2s; }
+  .chips span:hover { border-color: var(--accent); color: var(--accent); }
+  .basic-row { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); transition: padding .25s; }
+  .basic-row:first-of-type { border-top: 1px solid var(--line); }
+  .basic-row:hover { padding-left: 12px; }
+  .basic-row:hover .b-title { color: var(--accent); }
+  .b-title { font-size: 20px; font-weight: 500; letter-spacing: -.01em; transition: color .2s; }
+  .b-desc { font-size: 15px; color: var(--muted); }
+  .b-go { display: inline-block; margin-left: 10px; font-size: 13px; font-weight: 400; color: var(--muted); border-bottom: 1px solid var(--muted); padding-bottom: 1px; vertical-align: middle; }
+  @media (max-width: 800px) { .basic-row { grid-template-columns: 1fr; gap: 6px; } }
+  .index-row.open .num, .index-row.open h2 { color: var(--accent); }
+  .more { padding: 8px 0 48px; border-bottom: 1px solid var(--line); }
+  .more .d-meta { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .more .d-over { font-size: 17px; line-height: 1.7; max-width: 720px; }
+  .more .d-label { font-size: 13px; color: var(--muted); letter-spacing: .04em; margin: 36px 0 14px; }
+  .more .d-flow { padding-left: 20px; max-width: 720px; line-height: 2; font-size: 15px; }
+  .more .d-case { padding: 18px 0; border-top: 1px solid var(--line); max-width: 720px; }
+  .more .d-case p { margin-top: 6px; font-size: 15px; }
+  .more .d-case span { display: inline-block; width: 52px; font-size: 12px; color: var(--muted); }
+  .more-gh { display: inline-block; margin-top: 16px; font-size: 14px; border-bottom: 1px solid var(--ink); }
+  .more-gh:hover { color: var(--accent); border-color: var(--accent); }
+  .dd { position: relative; }
+  .dd-list { display: none; position: absolute; top: 100%; left: -12px; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 8px 0; min-width: 170px; z-index: 20; }
+  .dd:hover .dd-list, .dd:focus-within .dd-list { display: block; }
+  .dd-list a { display: block; padding: 6px 16px; white-space: nowrap; }
+  .dd-list a:hover { color: var(--accent); }
+
+  /* 경력 */
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; font-size: 15px; word-break: keep-all; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+  .timeline .item { position: relative; height: 240px; display: flex; flex-direction: column; justify-content: flex-start; }
+  .timeline .item.up { justify-content: flex-end; padding-bottom: 144px; }
+  .timeline .item.down { padding-top: 144px; }
+  .timeline .item .year { position: absolute; left: 16px; font-size: 13px; white-space: nowrap; margin: 0; }
+  .timeline .item.up .year { top: calc(50% + 10px); }
+  .timeline .item.down .year { top: calc(50% - 30px); }
+  .timeline .item::before { content: ""; position: absolute; left: 0; top: calc(50% - 4.5px); width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .timeline .year { color: var(--muted); margin-bottom: 8px; }
+  .timeline .role-desc { color: var(--muted); }
+  .timeline strong { font-weight: 700; }
+  .timeline .year { font-weight: 700; color: var(--ink); }
+  .timeline .item:hover strong { color: var(--accent); }
+
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
+
+  @media (max-width: 800px) {
+    .wrap { padding: 0 20px; }
+    section { padding: 80px 0; }
+    .about { grid-template-columns: 1fr; gap: 32px; }
+    .about img { width: 160px; }
+    .about dl { grid-template-columns: 90px 1fr; }
+    .index-row { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
+    .index-row .meta { text-align: left; }
+    .index-row .num { font-size: 36px; }
+    #index .index-row { grid-template-columns: 1fr; }
+    .index-row .thumb { max-width: 420px; }
+    .skills { grid-template-columns: 1fr; gap: 28px; }
+    .timeline { display: block; padding-left: 28px; }
+    .timeline::before { left: 4px; right: auto; top: 8px; bottom: 8px; width: 1px; height: auto; }
+    .timeline .item, .timeline .item.up, .timeline .item.down { height: auto; display: block; padding: 18px 0; }
+    .timeline .item::before { left: -28px; top: 26px; }
+    .timeline .item .year { position: static; display: block; margin-bottom: 6px; font-size: 13px; }
+  }
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="#top" aria-label="최이재 포트폴리오 맨 위로">최이재</a>
+    <nav>
+      <a href="#about">About</a>
+      <div class="dd">
+        <a href="#index">Projects</a>
+        <div class="dd-list">
+          <a href="project.html?p=0">MOA</a>
+          <a href="project.html?p=3">CourtVision</a>
+          <a href="project.html?p=8">Squat Counter</a>
+          <a href="project.html?p=9">SignBridge</a>
+          <a href="project.html?p=4">CCTV 불법주정차 탐지</a>
+          <a href="project.html?p=1">SPORTORY</a>
+          <a href="project.html?p=2">HYROX</a>
+          <a href="project.html?p=5">작물 이미지 분류</a>
+          <a href="project.html?p=6">한강 수질 분석</a>
+          <a href="project.html?p=7">Student Manager</a>
+        </div>
+      </div>
+      <a href="#basics">Basics</a>
+      <a href="#skills">Skills</a>
+      <a href="#career">Career</a>
+      <a href="#education">Education</a>
+    </nav>
+    <div style="display:flex;gap:20px;align-items:center;">
+      <a class="gh keep" href="projects/portfolio.pdf" download="포트폴리오_최이재.pdf">PDF ↓</a>
+      <a class="gh keep" href="https://github.com/Jenny5789" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1 class="title">PORTFOLIO</h1>
+    <div class="bar"></div>
+    <div class="name">최이재</div>
+    <div class="role">AI 개발자 (신입)</div>
+  </header>
+
+  <div class="home-layout">
+    <nav class="home-toc" aria-label="페이지 목차">
+      <a href="#about">About</a>
+      <a href="#index">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#career">Career</a>
+      <a href="#education">Education &amp; Certification</a>
+    </nav>
+    <main class="home-content">
+  <section id="about">
+    <div class="label">About</div>
+    <div class="about">
+      <img src="photo.jpg" alt="최이재 프로필 사진">
+      <div class="lead">
+        <p>환경공학을 전공한 최이재입니다.</p>
+        <p class="lead-detail">한국폴리텍대학 인공지능소프트웨어과에서 AI 개발을 공부하고 있습니다.<br>데이터 분석부터 컴퓨터 비전 모델을 적용한 웹 서비스까지 직접 만들어 왔습니다.</p>
+      </div>
+      <dl>
+        <dt>GitHub</dt><dd><a href="https://github.com/Jenny5789" target="_blank" rel="noopener">github.com/Jenny5789</a></dd>
+        <dt>Contact</dt>
+        <dd class="about-contact">
+          <a href="https://mail.google.com/mail/?view=cm&to=jjjbt0061@gmail.com" target="_blank" rel="noopener">jjjbt0061@gmail.com</a>
+          <a href="tel:01035510851">010-3551-0851</a>
+        </dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="index">
+    <div class="label">Project</div>
+
+    <a class="index-row" href="project.html?p=0">
+      <div class="num">01</div>
+      <div>
+        <h2>MOA</h2>
+        <p>상의 사진과 인물 사진을 올리면 옷을 입은 모습을 합성해 보여주는 웹서비스입니다.</p>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>MySQL</span><span>React</span><span>SAM2</span><span>AnyDoor</span></div>
+      </div>
+      <div class="meta">4인 팀 · 팀장<br>2026.09 – 11</div>
+    </a>
+
+    <a class="index-row" href="project.html?p=3">
+      <div class="num">02</div>
+      <div>
+        <h2>CourtVision</h2>
+        <p>테니스 경기 영상에서 선수의 이동거리와 코트 위 움직임을 분석하는 웹서비스입니다.</p>
+        <div class="tags"><span>Python</span><span>YOLO26n</span><span>BoT-SORT</span><span>OpenCV</span><span>FastAPI</span></div>
+      </div>
+      <div class="meta">개인 · AI 협업<br>2026.09 – 11</div>
+    </a>
+
+    <a class="index-row" href="project.html?p=8">
+      <div class="num">03</div>
+      <div>
+        <h2>Squat Counter</h2>
+        <p>카메라로 스쿼트 깊이를 판정하고 반복 횟수를 세어 주는 웹서비스입니다.</p>
+        <div class="tags"><span>Python</span><span>Flask</span><span>YOLO26 Pose</span><span>OpenCV</span><span>pytest</span></div>
+      </div>
+      <div class="meta">개인 · AI 협업<br>2026.06 · 09 · 12 개선</div>
+    </a>
+
+    <a class="index-row" href="project.html?p=9">
+      <div class="num">04</div>
+      <div>
+        <h2>SignBridge</h2>
+        <p>웹캠으로 수어를 인식해 자막과 음성으로 보여주는 웹서비스입니다.</p>
+        <div class="tags"><span>Python</span><span>C++</span><span>Flask</span><span>MediaPipe</span><span>LSTM</span></div>
+      </div>
+      <div class="meta">4인 팀<br>2026.05 – 06</div>
+    </a>
+
+    <a class="index-row" href="project.html?p=4">
+      <div class="num">05</div>
+      <div>
+        <h2>CCTV 불법주정차 탐지</h2>
+        <p>CCTV 영상에서 차량을 찾아 불법주정차 여부를 판단하는 웹 앱입니다.</p>
+        <div class="tags"><span>Python</span><span>YOLOv8</span><span>DeepSORT</span><span>OpenCV</span><span>Streamlit</span></div>
+      </div>
+      <div class="meta">개인<br>2026.08</div>
+    </a>
+
+    <a class="index-row" href="project.html?p=1">
+      <div class="num">06</div>
+      <div>
+        <h2>SPORTORY</h2>
+        <p>테니스 선수의 기록과 소개 정보를 모아 보여주는 웹서비스입니다.</p>
+        <div class="tags"><span>Python</span><span>Selenium</span><span>FastAPI</span><span>PostgreSQL</span><span>React</span><span>Vercel</span></div>
+      </div>
+      <div class="meta">개인<br>2026.09 – 10</div>
+    </a>
+
+    <a class="index-row" href="project.html?p=2">
+      <div class="num">07</div>
+      <div>
+        <h2>HYROX</h2>
+        <p>HYROX 대회 기록으로 경기 후반에 기록이 느려지는지 분석한 프로젝트입니다.</p>
+        <div class="tags"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>K-Means</span><span>Random Forest</span></div>
+      </div>
+      <div class="meta">개인<br>2026.10 – 11</div>
+    </a>
+
+    <a class="index-row" href="project.html?p=5">
+      <div class="num">08</div>
+      <div>
+        <h2>작물 이미지 분류</h2>
+        <p>딥러닝 모델로 작물 사진을 분류한 프로젝트입니다.</p>
+        <div class="tags"><span>Python</span><span>Keras</span><span>TensorFlow</span><span>PyTorch</span></div>
+      </div>
+      <div class="meta">개인<br>2026.09 – 10</div>
+    </a>
+
+    <a class="index-row" href="project.html?p=6">
+      <div class="num">09</div>
+      <div>
+        <h2>한강 수질 분석</h2>
+        <p>한강 5개 지점의 수질 데이터를 비교하는 대시보드입니다.</p>
+        <div class="tags"><span>Python</span><span>pandas</span><span>Plotly</span><span>Streamlit</span></div>
+      </div>
+      <div class="meta">개인<br>2026.06 – 11</div>
+    </a>
+
+    <a class="index-row" href="project.html?p=7">
+      <div class="num">10</div>
+      <div>
+        <h2>Student Manager</h2>
+        <p>학생 정보와 성적을 관리하는 데스크톱 앱입니다.</p>
+        <div class="tags"><span>Python</span><span>PyQt5</span><span>SQLite</span><span>unittest</span></div>
+      </div>
+      <div class="meta">개인<br>2026.06</div>
+    </a>
+  </section>
+
+  <section id="basics">
+    <div class="label">Basics</div>
+    <a class="index-row" href="project.html?b=0">
+      <div class="num">01</div>
+      <div>
+        <h2>Python 학습 저장소</h2>
+        <p>자료구조 17개 구현, Flet 앱 6개, 미니 프로젝트 4개</p>
+        <div class="tags"><span>Python</span><span>Flet</span><span>Tkinter</span><span>Colab</span></div>
+      </div>
+      <div class="meta">자세히 →</div>
+    </a>
+    <a class="index-row" href="project.html?b=1">
+      <div class="num">02</div>
+      <div>
+        <h2>Total-TIL 학습 기록</h2>
+        <p>Python, 데이터 분석, 딥러닝, 컴퓨터 비전, C++, 웹, Java, Linux 과목별 이론 정리</p>
+        <div class="tags"><span>Python</span><span>C++</span><span>Java</span><span>Linux</span></div>
+      </div>
+      <div class="meta">자세히 →</div>
+    </a>
+  </section>
+
+  <section id="skills">
+    <div class="label">Skills</div>
+    <div class="skills">
+      <div>
+        <h3>Language</h3>
+        <div class="chips"><span>Python</span><span>Java</span><span>C++</span><span>Dart</span><span>JavaScript</span><span>SQL</span></div>
+      </div>
+      <div>
+        <h3>Frontend · App</h3>
+        <div class="chips"><span>HTML5</span><span>CSS3</span><span>React</span><span>Vite</span><span>Flutter</span><span>PyQt5</span><span>Flet</span></div>
+      </div>
+      <div>
+        <h3>Backend</h3>
+        <div class="chips"><span>FastAPI</span><span>Flask</span><span>Apache Tomcat</span><span>Servlet</span><span>SQLAlchemy</span><span>Selenium</span><span>BeautifulSoup</span></div>
+      </div>
+      <div>
+        <h3>Database</h3>
+        <div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>SQLite</span><span>Supabase</span></div>
+      </div>
+      <div>
+        <h3>AI · ML</h3>
+        <div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>Hugging Face</span><span>OpenCV</span></div>
+      </div>
+      <div>
+        <h3>Vision</h3>
+        <div class="chips"><span>YOLO</span><span>MediaPipe</span><span>BoT-SORT</span><span>DeepSORT</span><span>OpenVINO</span></div>
+      </div>
+      <div>
+        <h3>Data</h3>
+        <div class="chips"><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Streamlit</span></div>
+      </div>
+      <div>
+        <h3>DevOps · Deploy</h3>
+        <div class="chips"><span>Docker</span><span>Linux</span><span>Git</span><span>GitHub</span><span>Vercel</span><span>Render</span><span>Cloudflare</span></div>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <div class="chips"><span>VS Code</span><span>Anaconda</span><span>Jupyter</span><span>Google Colab</span><span>Eclipse</span><span>Claude</span><span>ChatGPT</span><span>Notion</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="label">Career</div>
+    <div class="timeline">
+      <div class="item up">
+        <div class="year">2014.03 – 2018.02</div>
+        <div><strong>국립한밭대학교</strong><br>건설환경공학과<br><span class="role-desc">졸업</span></div>
+      </div>
+      <div class="item down">
+        <div class="year">2018.05 – 2019.10</div>
+        <div><strong>르푸앙수상레저</strong> · 플라이보드 코치<br><span class="role-desc">플라이보드 코칭 · 공연</span></div>
+      </div>
+      <div class="item up">
+        <div class="year">2021.09 – 2026.02</div>
+        <div><strong>디케이사이언스</strong> · 분석 1팀 선임연구원<br><span class="role-desc">다이옥신 전처리 및 분석</span></div>
+      </div>
+      <div class="item down">
+        <div class="year">2025.03 –</div>
+        <div><strong>한국방송통신대학교</strong><br>통계·데이터과학과<br><span class="role-desc">휴학</span></div>
+      </div>
+      <div class="item up">
+        <div class="year">2026.03 – 2026.12</div>
+        <div><strong>한국폴리텍대학 · 서울정수캠퍼스</strong><br><span class="role-desc">인공지능소프트웨어과</span><br><span class="role-desc">하이테크과정</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="label">Education &amp; Certification</div>
+    <div class="skills">
+      <div>
+        <h3>학력</h3>
+        <ul>
+          <li class="school-entry"><span class="school-period">2025.03 –</span><strong>한국방송통신대학교 (휴학)</strong> · 통계·데이터과학과</li>
+          <li class="school-entry"><span class="school-period">2014.03 – 2018.02</span><strong>국립한밭대학교</strong> · 건설환경공학과 (공학사)</li>
+          <li class="school-entry"><span class="school-period">2011.03 – 2014.02</span><strong>대전둔산여자고등학교</strong> · 이과</li>
+        </ul>
+      </div>
+      <div>
+        <h3>자격증</h3>
+        <ul>
+          <li>2026.05 정보처리기사 (필기 합격)</li>
+          <li>2019.05 사무자동화산업기사</li>
+          <li>2016.09 컴퓨터활용능력 2급</li>
+        </ul>
+        <details class="cert-more">
+          <summary><span>자격증 더보기 (8)</span><span>자격증 접기</span></summary>
+          <ul>
+            <li>2021.08 상공회의소 한자 3급</li>
+            <li>2019.06 한국사능력검정시험 1급</li>
+            <li>2019.06 동력수상레저기구조종면허 2급</li>
+            <li>2018.05 대기환경기사</li>
+            <li>2017.01 MOS Master<br>(Word, Excel, PowerPoint, Access)</li>
+            <li>2014.06 정보기술자격 한글엑셀 (A등급)</li>
+            <li>2014.06 정보기술자격 한글파워포인트 (A등급)</li>
+            <li>2013.11 1종 보통운전면허</li>
+          </ul>
+        </details>
+      </div>
+      <div>
+        <h3>교육 · 활동</h3>
+        <ul>
+          <li>2026.09 – 2026.12 한국폴리텍대학 CS 서포터즈</li>
+          <li>2026.09 – 2026.11 미래내일일경험 프로젝트형<br><span class="activity-organizer">(고용노동부)</span></li>
+          <li class="school-entry"><span class="school-period">2026.03 – 2026.12</span>한국폴리텍대학 · 인공지능소프트웨어과 <span class="activity-organizer">하이테크과정</span></li>
+        </ul>
+        <h3 style="margin-top:28px;">어학</h3>
+        <ul><li>2021.08 영어 토익 825</li></ul>
+      </div>
+    </div>
+  </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <span>© 2026 최이재</span>
+    <span>Built with plain HTML</span>
+  </footer>
+</div>
+<script>
+  (function () {
+    var topbar = document.querySelector('.topbar');
+    var links = Array.from(document.querySelectorAll('.home-toc a'));
+    var sections = links.map(function (link) { return document.getElementById(link.hash.slice(1)); });
+    var frame;
+    function update() {
+      frame = undefined;
+      var threshold = topbar.getBoundingClientRect().bottom + 32;
+      var current = sections.findLastIndex(function (section) { return section.getBoundingClientRect().top <= threshold; });
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
+      links.forEach(function (link, index) {
+        if (index === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    function schedule() {
+      if (frame === undefined) frame = requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  })();
+</script>
+</body>
+</html>

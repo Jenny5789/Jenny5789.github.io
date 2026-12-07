@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트 · 최이재 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafafa;
+    --ink: #111111;
+    --muted: #6b6b6b;
+    --line: #dcdcdc;
+    --accent: #ff4f1f;
+    --sans: "Inter", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    --shot: #f0f0f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #111111; --ink: #f2f2f2; --muted: #a3a3a3; --line: #333333; --shot: #1b1b1b; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.7; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--accent); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 32px 120px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .topbar { flex-wrap: wrap; gap: 8px 16px; }
+  .topbar .back { color: var(--ink); }
+  .topbar-links { display: flex; align-items: baseline; gap: 16px; margin-left: auto; }
+  .contact-menu { position: relative; }
+  .contact-menu summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+  .contact-menu summary::-webkit-details-marker { display: none; }
+  .contact-menu summary::after {
+    content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .contact-menu[open] summary::after { transform: translateY(1px) rotate(225deg); }
+  .contact-menu summary:hover { color: var(--accent); }
+  .contact-panel {
+    position: absolute; z-index: 8; top: calc(100% + 8px); right: 0;
+    display: grid; gap: 8px; padding: 10px 14px; width: max-content;
+    max-width: calc(100vw - 64px); background: var(--bg); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere;
+  }
+
+  /* 머리 */
+  .head { padding: 72px 0 40px; }
+  .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+  .period { font-size: 14px; color: var(--muted); }
+  .head h1, .project-toolbar h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+  .over { font-size: clamp(18px, 2vw, 22px); line-height: 1.6; margin-top: 24px; }
+  .stack { margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .gh { display: inline-block; font-size: 14px; border-bottom: 1px solid var(--ink); padding-bottom: 2px; white-space: nowrap; }
+  .gh:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* 섹션 제목 */
+  .sec { font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; margin: 80px 0 20px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .intent { font-size: 16px; color: var(--muted); margin: -8px 0 24px; }
+
+  /* 주요 화면 */
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
+  .shots figure { margin: 0; }
+  .shots a { display: block; }
+  .shots img { display: block; width: 100%; height: 240px; object-fit: contain; background: var(--shot); border: 1px solid var(--line); border-radius: 4px; }
+  .flow-scroll + .shots { margin-top: 16px; grid-template-columns: minmax(0, 1fr); }
+  .flow-scroll + .shots img { height: auto; }
+  .shots a:hover img { border-color: var(--accent); }
+  .shots figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+  /* 개요 */
+  .ov { display: grid; grid-template-columns: 120px 1fr; }
+  .ov dt, .ov dd { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .ov dt { font-size: 15px; font-weight: 600; }
+  .ov dd { font-size: 16px; }
+  .ov dt:first-of-type, .ov dt:first-of-type + dd { padding-top: 0; }
+
+  /* 흐름 */
+  .flow { padding-left: 22px; font-size: 16px; line-height: 2; }
+  .flow-scroll {
+    overflow-x: auto; padding: 2px 2px 12px; scroll-snap-type: x proximity;
+    scrollbar-color: var(--muted) var(--shot);
+  }
+  .flow-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .flow-diagram {
+    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(155px, 27%, 225px);
+    gap: 24px; margin: 0; padding: 0; list-style: none;
+  }
+  .flow-node {
+    position: relative; display: grid; align-content: start; gap: 9px;
+    min-height: 105px; padding: 12px; scroll-snap-align: start;
+    border: 1px solid var(--line); border-radius: 8px;
+    font-size: 15px; line-height: 1.55;
+  }
+  .flow-number {
+    width: 28px; height: 28px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--shot); color: var(--muted);
+    font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .flow-node b { font-weight: 600; }
+  .flow-node small { display: block; color: var(--muted); font-size: 14px; }
+  .flow-node:not(:last-child)::before, .flow-node:not(:last-child)::after {
+    content: ""; position: absolute; pointer-events: none;
+  }
+  .flow-node:not(:last-child)::before {
+    top: 50%; left: calc(100% + 4px); width: 15px; border-top: 1px solid var(--muted);
+  }
+  .flow-node:not(:last-child)::after {
+    top: calc(50% - 3px); left: calc(100% + 13px); width: 6px; height: 6px;
+    border-top: 1px solid var(--muted); border-right: 1px solid var(--muted);
+    transform: rotate(45deg);
+  }
+
+  /* 문제 해결 */
+  .case { padding: 28px 0; border-top: 1px solid var(--line); }
+  .case:first-of-type { border-top: none; padding-top: 0; }
+  .case h3 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 4px; }
+  .case .intent { margin: 0 0 14px; font-size: 15px; }
+  .case p { margin-top: 10px; font-size: 16px; display: flex; }
+  .case p > span { flex: 0 0 72px; font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 3px; }
+  .case .steps { margin: 6px 0 0 94px; font-size: 16px; line-height: 1.9; }
+
+  /* 결과 */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .stats b { display: block; font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+  .stats small { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+  /* 회고 */
+  .retro { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .retro h3 { font-size: 17px; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+  .retro dl { margin-top: 4px; }
+  .retro dt { font-size: 15px; font-weight: 600; margin-top: 16px; }
+  .retro dd { font-size: 15px; color: var(--muted); }
+
+  /* 이전 · 다음 */
+  .pn { display: flex; justify-content: space-between; gap: 24px; margin-top: 96px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .pn a { display: flex; flex-direction: column; gap: 6px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; max-width: 45%; }
+  .pn a.next { text-align: right; margin-left: auto; align-items: flex-end; }
+  .pn a span { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+  /* 목차 */
+  [id^="s-"] { scroll-margin-top: 24px; }
+  .toc { display: none; }
+  .toc h4, .toc .picker-label {
+    color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .02em;
+  }
+  .toc h4 { margin: 0 0 6px 10px; color: var(--accent); font-size: 14px; font-weight: 700; }
+  .toc a {
+    display: block; padding: 5px 10px; border-left: 2px solid transparent;
+    color: var(--muted); font-size: 14px; line-height: 1.45;
+  }
+  .toc .case-links { margin: 2px 0 4px 15px; padding-left: 5px; border-left: 1px solid var(--line); }
+  .toc a.sub { font-size: 13px; }
+  .toc a:hover, .toc summary:hover { color: var(--ink); background: var(--shot); }
+  .toc a.on, .toc a.cur { color: var(--ink); background: var(--shot); border-left-color: var(--accent); font-weight: 600; }
+  .toc a:focus-visible, .toc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .toc .project-picker { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .toc summary {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    gap: 8px; padding: 7px 10px; border-radius: 6px; cursor: pointer;
+    font-size: 14px; font-weight: 600; line-height: 1.45; list-style: none;
+  }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc summary::after {
+    content: ""; width: 6px; height: 6px; margin-right: 3px;
+    border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .toc details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  .toc .picker-label { display: block; margin-bottom: 2px; }
+  .toc .project-links { margin-top: 5px; }
+  .project-sticky { position: sticky; top: 0; z-index: 6; background: var(--bg); }
+  .project-meta { padding-top: 72px; }
+  .project-toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px 24px; padding: 12px 0;
+  }
+  .project-toolbar h1 { min-width: 0; }
+  .project-controls { display: flex; flex: none; align-items: center; gap: 14px; }
+  .project-controls a { display: grid; align-items: center; min-height: 44px; font-size: 13px; white-space: nowrap; }
+  .project-intro { padding-bottom: 40px; }
+  .project-sticky ~ [id^="s-"] { scroll-margin-top: var(--project-anchor-offset, 140px); }
+  @media (max-width: 600px) {
+    .project-meta { padding-top: 48px; }
+    .project-toolbar { flex-wrap: wrap; gap: 2px 12px; }
+    .project-toolbar h1 { font-size: clamp(28px, 7vw, 36px); }
+    .project-controls { margin-left: auto; }
+  }
+  .toc-m { display: flex; gap: 8px; overflow-x: auto; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+  .toc-m::-webkit-scrollbar { display: none; }
+  .toc-m a { flex: none; font-size: 14px; color: var(--muted); padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; }
+  .toc-m a.on { color: var(--ink); font-weight: 600; border-color: var(--ink); }
+
+  @media (min-width: 1100px) {
+    .wrap { max-width: 1200px; }
+    .layout { display: grid; grid-template-columns: 190px minmax(0, 880px); gap: 64px; justify-content: center; }
+    .toc { display: block; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 72px 0 32px; }
+    .toc-m { display: none; }
+  }
+
+  @media (max-width: 800px) {
+    .wrap { padding: 0 20px 80px; }
+    .head { padding: 48px 0 28px; }
+    .meta-row { align-items: flex-start; }
+    .sec { font-size: 21px; margin-top: 56px; padding-top: 22px; }
+    .shots { grid-template-columns: 1fr; }
+    .shots img { height: auto; max-height: 420px; }
+    .ov { grid-template-columns: 1fr; }
+    .ov dt { border-bottom: none; padding: 14px 0 0; }
+    .ov dd { padding-top: 2px; }
+    .case p { flex-direction: column; }
+    .case p > span { flex: none; padding-top: 0; }
+    .case .steps { margin-left: 20px; }
+    .stats { grid-template-columns: 1fr; gap: 18px; }
+    .retro { grid-template-columns: 1fr; gap: 32px; }
+    .pn a { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html#index">← 프로젝트 목록</a>
+    <nav class="topbar-links" aria-label="포트폴리오">
+      <a href="index.html">홈</a>
+      <details class="contact-menu">
+        <summary>연락처</summary>
+        <div class="contact-panel">
+          <a href="https://mail.google.com/mail/?view=cm&to=jjjbt0061@gmail.com" target="_blank" rel="noopener">jjjbt0061@gmail.com</a>
+          <a href="tel:01035510851">010-3551-0851</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="상세 페이지 탐색"></nav>
+    <div id="content"></div>
+  </div>
+</div>
+
+<script src="projects.js"></script>
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var bParam = params.get('b');
+    var root = document.getElementById('content');
+    function lines(v) { return Array.isArray(v) ? v.join('<br>') : v; }
+    function li(s) { return '<li>' + s + '</li>'; }
+    function flowNode(text, index) {
+      var split = text.indexOf(': ');
+      var content = split > 0 && split < 40
+        ? '<b>' + text.slice(0, split) + '</b><small>' + text.slice(split + 2) + '</small>'
+        : text;
+      return '<li class="flow-node"><span class="flow-number" aria-hidden="true">' +
+        String(index + 1).padStart(2, '0') + '</span><div>' + content + '</div></li>';
+    }
+    function pairs(arr) { return '<dl class="ov">' + arr.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + lines(r[1]) + '</dd>'; }).join('') + '</dl>'; }
+    function sec(id, text) { return '<h2 class="sec" id="' + id + '">' + text + '</h2>'; }
+
+    if (bParam !== null) {
+      var b = window.BASICS[Number(bParam)];
+      if (!b) {
+        root.innerHTML = '<div class="head"><h1>항목을 찾을 수 없습니다.</h1></div>';
+        return;
+      }
+      document.title = b.name + ' · 최이재 포트폴리오';
+      document.querySelector('.layout').style.display = 'block';
+      root.innerHTML =
+        '<div class="head">' +
+          '<div class="meta-row"><div class="period">' + b.period + '</div>' +
+          '<a class="gh" href="' + b.github + '" target="_blank" rel="noopener">GitHub ↗</a></div>' +
+          '<h1>' + b.name + '</h1>' +
+          '<p class="over">' + b.over + '</p>' +
+        '</div>' +
+        sec('s-items', '구성') + '<ul class="flow">' + b.items.map(li).join('') + '</ul>';
+      return;
+    }
+
+    var idx = Number(params.get('p'));
+    var p = window.PROJECTS && window.PROJECTS[idx];
+    if (!p) {
+      root.innerHTML = '<div class="head"><h1>프로젝트를 찾을 수 없습니다.</h1></div>';
+      return;
+    }
+    var ids = window.PROJECT_ORDER;
+    var position = ids.indexOf(idx);
+    var previous = ids[position - 1];
+    var next = ids[position + 1];
+    function toolbarLink(id, label, direction) {
+      if (id === undefined) return '<span aria-hidden="true"></span>';
+      return '<a href="project.html?p=' + id + '" aria-label="' + direction + ' 프로젝트, ' +
+        window.PROJECTS[id].name + '">' + label + '</a>';
+    }
+    document.title = p.name + ' · 최이재 포트폴리오';
+
+    var it = p.intent || {};
+    function intent(s) { return s ? '<p class="intent">' + s + '</p>' : ''; }
+    var ov = [['문제', p.problem], ['목표', p.goal], ['해결 방안', p.solution]];
+    if (p.role) ov.push(['역할', p.role]);
+    if (p.data) ov.push(['데이터', p.data]);
+    ov.push(['언어', p.lang], ['개발 도구', p.ide]);
+
+    function gallery(images) {
+      return '<div class="shots">' + images.map(function (im) {
+        return '<figure><a href="' + im[0] + '" target="_blank" rel="noopener"><img src="' + im[0] + '" alt="' + p.name + ' · ' + im[1] + '" loading="lazy"></a><figcaption>' + im[1] + '</figcaption></figure>';
+      }).join('') + '</div>';
+    }
+    var shots = p.images ? gallery(p.images) : '';
+    var diagrams = p.diagrams ? gallery(p.diagrams) : '';
+
+    var cases = p.cases.map(function (c, i) {
+      return '<div class="case" id="s-case-' + (i + 1) + '">' +
+        '<h3>' + c.title + '</h3>' +
+        intent(it.cases && it.cases[i]) +
+        '<p><span>상황</span>' + c.situation + '</p>' +
+        '<p><span>원인</span>' + c.cause + '</p>' +
+        '<p><span>해결 과정</span></p>' +
+        '<ol class="steps">' + c.steps.map(li).join('') + '</ol>' +
+        '<p><span>결과</span>' + c.result + '</p>' +
+      '</div>';
+    }).join('');
+
+    var stats = '<div class="stats">' + p.results.map(function (r) {
+      return '<div><b>' + r[0] + '</b><small>' + r[1] + '</small></div>';
+    }).join('') + '</div>';
+
+    function retroCol(title, arr) {
+      return '<div><h3>' + title + '</h3><dl>' + arr.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>';
+    }
+
+    // 목차 항목: [id, 이름, 하위 여부]
+    var secs = [];
+    if (p.images) secs.push(['s-shots', '주요 화면']);
+    secs.push(['s-ov', '개요'], ['s-flow', '흐름'], ['s-cases', '문제 해결']);
+    p.cases.forEach(function (c, i) { secs.push(['s-case-' + (i + 1), c.title, true]); });
+    secs.push(['s-result', '결과'], ['s-retro', '회고']);
+
+    root.innerHTML =
+      '<div class="project-meta">' +
+        '<div class="meta-row"><div class="period">' + p.period + ' · ' + p.form + '</div>' +
+        '<a class="gh" href="' + p.github + '" target="_blank" rel="noopener">GitHub ↗</a></div>' +
+      '</div>' +
+      '<div class="project-sticky">' +
+        '<div class="project-toolbar"><h1>' + p.name + '</h1>' +
+          '<nav class="project-controls" aria-label="프로젝트 이동">' +
+            toolbarLink(previous, '← 이전', '이전') + toolbarLink(next, '다음 →', '다음') +
+          '</nav>' +
+        '</div>' +
+        '<nav class="toc-m" aria-label="이 페이지 목차">' + secs.filter(function (s) { return !s[2]; }).map(function (s) { return '<a href="#' + s[0] + '">' + s[1] + '</a>'; }).join('') + '</nav>' +
+      '</div>' +
+      '<div class="project-intro"><p class="over">' + p.sub + '</p>' +
+        '<p class="stack">' + p.stack.join(' · ') + '</p></div>' +
+      (shots ? sec('s-shots', '주요 화면') + shots : '') +
+      sec('s-ov', '개요') + pairs(ov) +
+      sec('s-flow', '흐름') + intent(it.flow) + '<div class="flow-scroll" role="region" aria-labelledby="s-flow" tabindex="0"><ol class="flow-diagram" role="list">' + p.flow.map(flowNode).join('') + '</ol></div>' + diagrams +
+      sec('s-cases', '문제 해결') + cases +
+      sec('s-result', '결과') + intent(it.retro) + stats +
+      sec('s-retro', '회고') + '<div class="retro">' + retroCol('배운 점', p.learned) + retroCol('아쉬운 점 · 다음 단계', p.limits) + '</div>' +
+      '<nav class="pn">' +
+        (previous !== undefined ? '<a href="project.html?p=' + previous + '"><span>← 이전 프로젝트</span>' + window.PROJECTS[previous].name + '</a>' : '<span></span>') +
+        (next !== undefined ? '<a class="next" href="project.html?p=' + next + '"><span>다음 프로젝트 →</span>' + window.PROJECTS[next].name + '</a>' : '<span></span>') +
+      '</nav>';
+
+    function sectionLink(s) {
+      return '<a href="#' + s[0] + '"' + (s[2] ? ' class="sub"' : '') + '>' + s[1] + '</a>';
+    }
+    var caseLinks = secs.filter(function (s) { return s[2]; }).map(sectionLink).join('');
+    document.getElementById('toc').innerHTML =
+      '<div class="group"><h4>' + p.name + '</h4>' + secs.filter(function (s) { return !s[2]; }).map(function (s) {
+        return sectionLink(s) + (s[0] === 's-cases' && caseLinks ? '<div class="case-links">' + caseLinks + '</div>' : '');
+      }).join('') + '</div>' +
+      '<details class="project-picker"><summary><span><span class="picker-label">프로젝트</span>' + p.name + '</span></summary>' +
+      '<div class="project-links">' + ids.map(function (i) {
+        var q = window.PROJECTS[i];
+        return '<a href="project.html?p=' + i + '"' + (i === idx ? ' class="cur" aria-current="page"' : '') + '>' + q.name + '</a>';
+      }).join('') + '</div></details>';
+
+    // 지금 읽는 섹션 표시
+    var targets = secs.map(function (s) { return document.getElementById(s[0]); });
+    var sideLinks = Array.prototype.slice.call(document.querySelectorAll('.toc .group:first-child a'));
+    var sticky = document.querySelector('.project-sticky');
+    function updateAnchorOffset() {
+      root.style.setProperty('--project-anchor-offset', (sticky.offsetHeight + 16) + 'px');
+    }
+    updateAnchorOffset();
+    if (typeof ResizeObserver === 'function') new ResizeObserver(updateAnchorOffset).observe(sticky);
+    var bar = document.querySelector('.toc-m');
+    var barLinks = Array.prototype.slice.call(bar.querySelectorAll('a'));
+    function update() {
+      var cur = null;
+      targets.forEach(function (el) { if (el && el.getBoundingClientRect().top <= Math.max(140, sticky.offsetHeight + 24)) cur = el.id; });
+      // 맨 아래까지 내리면 마지막 섹션(회고)으로 표시
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = targets[targets.length - 1].id;
+      var main = cur && cur.indexOf('s-case-') === 0 ? 's-cases' : cur;
+      sideLinks.forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        a.classList.toggle('on', id === cur);
+        if (id === cur) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      barLinks.forEach(function (a) {
+        var on = a.getAttribute('href').slice(1) === main;
+        a.classList.toggle('on', on);
+        if (on) bar.scrollLeft = a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2;
+      });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+</script>
+</body>
+</html>
